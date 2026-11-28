@@ -1,3 +1,4 @@
+import { transport } from './mcp/remote.js';
 import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
@@ -10,7 +11,7 @@ import clientsRouter from './routes/clients.js'
 const app = express()
 
 app.use(helmet())
-app.use(cors())
+app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173' }))
 app.use(express.json())
 app.use(morgan('dev'))
 
@@ -47,6 +48,23 @@ app.get('/api/dashboard', async (req, res) => {
 
 app.use('/api/quotes', quotesRouter)
 app.use('/api/clients', clientsRouter)
+
+app.all('/mcp', async (req, res) => {
+  const token = process.env.MCP_ACCESS_TOKEN;
+
+  if (!token || req.headers.authorization !== `Bearer ${token}`) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  try {
+    await transport.handleRequest(req, res, req.body);
+  } catch (error) {
+    console.error('MCP error:', error);
+    if (!res.headersSent) {
+      res.status(500).json({ error: 'MCP request failed' });
+    }
+  }
+});
 
 const PORT = process.env.PORT || 5050
 
