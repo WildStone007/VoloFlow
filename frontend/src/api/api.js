@@ -1,5 +1,4 @@
-const BASE_URL = 'http://localhost:5050/api'
-
+const BASE_URL = `${import.meta.env.VITE_API_URL || 'https://voloflow-api.onrender.com'}/api`
 async function request(endpoint, options = {}) {
   const response = await fetch(`${BASE_URL}${endpoint}`, {
     ...options,
@@ -48,7 +47,7 @@ export const api = {
 }
 
 export async function shareQuote(id) {
-  const res = await fetch(`http://localhost:5050/api/quotes/${id}/share`, {
+  const res = await fetch(`${import.meta.env.VITE_API_URL || 'https://voloflow-api.onrender.com'}/api/quotes/${id}/share`, {
     method: "POST",
   });
 

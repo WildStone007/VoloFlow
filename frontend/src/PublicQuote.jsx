@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle, XCircle, FileText, Loader2 } from 'lucide-react'
 
-const API = 'http://localhost:5050/api/quotes'
+const API = `${import.meta.env.VITE_API_URL || 'https://voloflow-api.onrender.com'}/api/quotes`
 
 export default function PublicQuote({ token }) {
   const [quote, setQuote] = useState(null)
