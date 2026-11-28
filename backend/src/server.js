@@ -59,7 +59,7 @@ app.all('/mcp', async (req, res) => {
   try {
     await transport.handleRequest(req, res, req.body);
   } catch (error) {
-    console.error('MCP error:', error);
+console.error('MCP error details:', error?.stack || error);
     if (!res.headersSent) {
       res.status(500).json({ error: 'MCP request failed' });
     }
