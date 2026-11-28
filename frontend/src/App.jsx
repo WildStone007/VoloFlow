@@ -293,7 +293,45 @@ function DashboardApp() {
 
           {page==='Clients'&&<><div className="mb-8 flex items-center justify-between"><div><h1 className="text-2xl font-bold">Clients</h1><p className="mt-2 text-sm text-gray-500">Your client database.</p></div><button onClick={createClient} className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white"><Plus size={18}/>Add client</button></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{clients.map(c=><div key={c.id} className="rounded-2xl border border-gray-100 bg-white p-5"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 font-bold text-indigo-600">{c.name?.charAt(0)}</div><h3 className="mt-3 font-semibold">{c.name}</h3><p className="mt-1 text-sm text-gray-400">{c.company||'Individual client'}</p><p className="mt-3 text-xs text-gray-500">{c.quote_count||0} quotation(s)</p></div>)}{!clients.length&&<div className="rounded-2xl border border-gray-100 bg-white p-8 text-gray-400">No clients yet.</div>}</div></>}
 
-          {page==='Settings'&&<div className="rounded-2xl border border-gray-100 bg-white p-8"><h1 className="text-2xl font-bold">Settings</h1><p className="mt-2 text-gray-500">Workspace settings and integrations.</p><div className="mt-6 rounded-2xl border border-gray-100 p-5"><h3 className="font-semibold">Claude MCP Integration</h3><p className="mt-2 text-sm text-gray-500">MCP server integration will be configured next.</p><span className="mt-4 inline-block rounded-full bg-amber-50 px-3 py-1 text-xs text-amber-700">Setup pending</span></div></div>}
+          {page==='Settings'&&
+  <div className="rounded-2xl border border-gray-100 bg-white p-8">
+    <h1 className="text-2xl font-bold">Settings</h1>
+    <p className="mt-2 text-gray-500">Workspace settings and integrations.</p>
+
+    <div className="mt-6 rounded-2xl border border-gray-100 p-5">
+      <div className="flex items-center gap-2">
+        <Zap size={18} className="text-indigo-600"/>
+        <h3 className="font-semibold">VoloFlow MCP Integration</h3>
+      </div>
+
+      <p className="mt-2 text-sm text-gray-500">
+        Connect VoloFlow to AI assistants using the Model Context Protocol (MCP).
+      </p>
+
+      <div className="mt-4 rounded-xl bg-emerald-50 p-4">
+        <p className="text-sm font-semibold text-emerald-700">
+          MCP server available
+        </p>
+        <p className="mt-1 text-xs leading-5 text-emerald-600">
+          VoloFlow MCP tools are implemented and tested with Claude Desktop.
+          Your AI assistant can retrieve clients, read quotations, create,
+          update and delete quotations, and retrieve business summaries.
+        </p>
+      </div>
+
+      <div className="mt-4 rounded-xl bg-gray-50 p-4">
+        <p className="text-sm font-medium text-gray-700">
+          Connection type: Local MCP
+        </p>
+        <p className="mt-1 text-xs leading-5 text-gray-500">
+          The MCP server currently runs locally through Claude Desktop
+          configuration. This website does not monitor individual AI
+          assistant connection status.
+        </p>
+      </div>
+    </div>
+  </div>
+}
         </div>
       </main>
     </div>
