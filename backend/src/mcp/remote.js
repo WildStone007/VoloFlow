@@ -3,6 +3,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { z } from 'zod';
 import pool from '../db/db.js';
+import crypto from 'node:crypto';
 
 const server = new McpServer({
   name: 'voloflow',
@@ -598,7 +599,7 @@ server.tool(
 
 
 export const transport = new StreamableHTTPServerTransport({
-  sessionIdGenerator: undefined,
+  sessionIdGenerator: () => crypto.randomUUID(),
 });
 
 await server.connect(transport);
